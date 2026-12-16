@@ -8,7 +8,7 @@ A line-up game with glass balls for Mac, iPhone and iPad: move one ball a turn a
 
 </div>
 
-<p align="center"><a href="promo/spectra-promo.mp4"><img src="docs/images/promo-cover.jpg" width="720" alt="Promo video (click to play)"></a></p>
+https://github.com/user-attachments/assets/7b3b028f-c5ea-4489-9ca0-26f6d260bbcc
 
 ## What it is
 
