@@ -61,7 +61,7 @@ The rules in Russian, as first written: [docs/rules.ru.md](docs/rules.ru.md).
 
 ## Build and run
 
-Needs Xcode 26 (the app uses the macOS 26 / iOS 26 SDK for Liquid Glass) and runs on macOS 15 or later and iOS 18 or later.
+Needs Xcode 26 or later (the app uses the macOS 26 / iOS 26 SDK for Liquid Glass) and runs on macOS 15 or later and iOS 18 or later.
 
 Rules tests (the `SpectraCore` package):
 

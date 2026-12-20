@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcodebuild -version
+      - name: Rules tests
+        run: swift test
+      - name: Build for macOS
+        run: xcodebuild -project Spectra.xcodeproj -scheme Spectra -destination 'generic/platform=macOS' -quiet build
+      - name: Build for iOS Simulator
+        run: xcodebuild -project Spectra.xcodeproj -scheme Spectra -destination 'generic/platform=iOS Simulator' -quiet build
+      - name: Build the promo generator
+        run: promo/make-promo.sh
