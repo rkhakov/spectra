@@ -20,8 +20,8 @@ jobs:
       - run: xcodebuild -version
       - name: Rules tests
         run: swift test
-      - name: Build for macOS
-        run: xcodebuild -project Spectra.xcodeproj -scheme Spectra -destination 'generic/platform=macOS' -quiet build
+      - name: Build the Mac app and its DMG
+        run: scripts/make-dmg.sh
       - name: Build for iOS Simulator
         run: xcodebuild -project Spectra.xcodeproj -scheme Spectra -destination 'generic/platform=iOS Simulator' -quiet build
       - name: Build the promo generator

@@ -6,6 +6,8 @@
 
 A line-up game with glass balls for Mac, iPhone and iPad: move one ball a turn and line up five of a color.
 
+[![CI](https://github.com/rkhakov/spectra/actions/workflows/ci.yml/badge.svg)](https://github.com/rkhakov/spectra/actions/workflows/ci.yml)
+
 </div>
 
 https://github.com/user-attachments/assets/7b3b028f-c5ea-4489-9ca0-26f6d260bbcc
@@ -18,6 +20,18 @@ Spectra is a quiet puzzle you can play a few moves at a time. The board is 9×9 
   <img src="docs/images/screenshot.png" width="380" alt="The board with a ball selected and its path through empty cells lit">
   <img src="docs/images/settings.png" width="380" alt="The settings panel over the board: sound effects, music, path preview, best score">
 </p>
+
+## Download
+
+For the Mac (macOS 15 or later, Apple silicon or Intel): **[Spectra.dmg](https://github.com/rkhakov/spectra/releases/latest/download/Spectra.dmg)** from the [latest release](https://github.com/rkhakov/spectra/releases/latest). Open it and drag Spectra to Applications.
+
+The app is not signed with an Apple Developer ID, so macOS blocks the first launch. Open it once, close the warning, then go to System Settings → Privacy & Security and click Open Anyway next to the Spectra message. After that it opens normally. Or, in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Spectra.app
+```
+
+There is no download for iPhone and iPad: iOS installs only signed apps. Build it from source in Xcode, see [Build and run](#build-and-run).
 
 ## Rules
 
@@ -75,6 +89,14 @@ Build the Mac app into `build/` and open it:
 scripts/run-mac.sh
 ```
 
+Build the same `build/Spectra.dmg` that a release ships, optionally with a version number:
+
+```bash
+scripts/make-dmg.sh 1.0.0
+```
+
+Pushing a tag such as `v1.0.0` runs the Release workflow, which builds that DMG and publishes it as a GitHub release.
+
 For iPhone and iPad, open `Spectra.xcodeproj` in Xcode and run the `Spectra` scheme on a device or simulator. To run on your own device, pick your team under Signing & Capabilities and change the bundle identifier (`dev.spectra.game`) to one of yours.
 
 Re-render the app icon after changing the ball shader:
@@ -93,7 +115,7 @@ scripts/make-icon.sh
 | `App/Shaders.swift`, `App/Renderer.swift` | Metal shaders and the renderer |
 | `App/ContentView.swift`, `App/SettingsPanel.swift` | SwiftUI screens |
 | `App/Audio.swift` | Synthesized sound effects and music |
-| `scripts/` | Icon renderer, Mac build script |
+| `scripts/` | Icon renderer, Mac build and DMG scripts |
 | `promo/` | The code that makes the promo video |
 
 ## About the video
